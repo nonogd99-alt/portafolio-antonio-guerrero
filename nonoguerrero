@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antonio Guerrero | Portafolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Estilos del Modal/Panel */
+        #project-modal { transition: opacity 0.3s ease-in-out; }
+        #project-modal.hidden { opacity: 0; pointer-events: none; }
+        #project-modal:not(.hidden) { opacity: 1; pointer-events: auto; }
+
+        /* Estilos del Lightbox (Zoom Imagen) */
+        #lightbox { transition: opacity 0.2s ease-in-out; }
+        #lightbox.hidden { opacity: 0; pointer-events: none; }
+        #lightbox:not(.hidden) { opacity: 1; pointer-events: auto; }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.8s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-white font-sans text-slate-900 selection:bg-black selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-neutral-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-8 h-8 bg-black flex items-center justify-center text-white rounded-sm">
+                        <span class="font-mono font-bold text-sm">AG</span>
+                    </div>
+                    <span class="font-bold text-xl tracking-tighter">ANTONIO GUERRERO</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-neutral-500 hover:text-black transition-all duration-200 text-xs font-mono uppercase tracking-widest py-1">Sobre mí</a>
+                    <a href="#experience" class="text-neutral-500 hover:text-black transition-all duration-200 text-xs font-mono uppercase tracking-widest py-1">Experiencia</a>
+                    <a href="#portfolio" class="text-neutral-500 hover:text-black transition-all duration-200 text-xs font-mono uppercase tracking-widest py-1">Portafolio</a>
+                    <a href="#skills" class="text-neutral-500 hover:text-black transition-all duration-200 text-xs font-mono uppercase tracking-widest py-1">Habilidades</a>
+                    <a href="#education" class="text-neutral-500 hover:text-black transition-all duration-200 text-xs font-mono uppercase tracking-widest py-1">Formación</a>
+                    <a href="#contact" class="text-neutral-500 hover:text-black transition-all duration-200 text-xs font-mono uppercase tracking-widest py-1">Contacto</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-black focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-neutral-100 h-screen absolute w-full top-20 left-0 z-40">
+            <div class="px-4 pt-8 pb-6 space-y-4 flex flex-col">
+                <a href="#about" class="mobile-link text-left text-2xl font-bold tracking-tight text-black hover:text-neutral-500 py-2">Sobre mí</a>
+                <a href="#experience" class="mobile-link text-left text-2xl font-bold tracking-tight text-black hover:text-neutral-500 py-2">Experiencia</a>
+                <a href="#portfolio" class="mobile-link text-left text-2xl font-bold tracking-tight text-black hover:text-neutral-500 py-2">Portafolio</a>
+                <a href="#skills" class="mobile-link text-left text-2xl font-bold tracking-tight text-black hover:text-neutral-500 py-2">Habilidades</a>
+                <a href="#education" class="mobile-link text-left text-2xl font-bold tracking-tight text-black hover:text-neutral-500 py-2">Formación</a>
+                <a href="#contact" class="mobile-link text-left text-2xl font-bold tracking-tight text-black hover:text-neutral-500 py-2">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 animate-fadeIn order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-neutral-100 border border-neutral-200 rounded-sm">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        <span class="font-mono text-xs font-medium text-neutral-600 uppercase tracking-wider">Open to Work</span>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <h1 class="text-5xl sm:text-7xl font-bold text-black tracking-tighter leading-[0.9]">
+                            Diseño de<br />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-neutral-800 to-neutral-500">Producto.</span>
+                        </h1>
+                        <h1 class="text-5xl sm:text-7xl font-bold text-black tracking-tighter leading-[0.9]">
+                            Inteligencia<br />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">Generativa.</span>
+                        </h1>
+                    </div>
+
+                    <p class="text-lg text-neutral-600 max-w-lg leading-relaxed font-light">
+                        Hola, soy <strong class="text-black font-medium">Antonio Guerrero</strong>. Transformo conceptos complejos en productos tangibles fusionando la <span class="underline decoration-neutral-300 decoration-1 underline-offset-4">Ingeniería Industrial</span> con el poder generativo de la <span class="underline decoration-indigo-300 decoration-1 underline-offset-4">Inteligencia Artificial</span>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#portfolio" class="group px-8 py-4 bg-black text-white hover:bg-neutral-800 transition-all flex items-center justify-center gap-3 text-sm font-mono uppercase tracking-widest cursor-pointer">
+                            Explorar Trabajo
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <!-- CV Download -->
+                        <a href="Curriculum Antonio Guerrero.pdf" download="Curriculum_Antonio_Guerrero.pdf" class="px-8 py-4 bg-white text-black border border-neutral-200 hover:border-black transition-all flex items-center justify-center gap-2 text-sm font-mono uppercase tracking-widest cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            CV Técnico
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative order-1 lg:order-2 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-md aspect-square bg-neutral-100 border border-neutral-200 p-2">
+                        <div class="w-full h-full bg-white relative overflow-hidden flex items-center justify-center border border-neutral-100">
+                            <!-- FOTO DE PERFIL -->
+                            <img src="fotoperfil.png" alt="Antonio Guerrero" class="w-full h-full object-cover absolute inset-0 z-20" onerror="this.style.display='none'" />
+                            
+                            <!-- Placeholder -->
+                            <div class="absolute top-4 left-4 font-mono text-[10px] text-neutral-400">ID: AG-2025<br/>SYS: ACTIVE</div>
+                            <div class="absolute bottom-4 right-4 font-mono text-[10px] text-neutral-400 text-right">X: 41740<br/>Y: LEBRIJA</div>
+                            <div class="absolute inset-0 flex items-center justify-center opacity-10"><i data-lucide="brain-circuit" class="w-48 h-48"></i></div>
+                            <div class="relative z-10 text-center">
+                                <div class="w-32 h-32 bg-neutral-900 mx-auto mb-4 flex items-center justify-center text-white"><span class="font-mono text-4xl font-bold">AG</span></div>
+                                <p class="font-mono text-xs uppercase tracking-widest text-neutral-500">Diseñador Industrial</p>
+                            </div>
+                        </div>
+                        <div class="absolute -left-6 top-1/4 bg-white shadow-lg border border-neutral-100 p-3 flex items-center gap-3 animate-bounce duration-[3000ms] z-30">
+                            <i data-lucide="box" class="w-5 h-5 text-black"></i><span class="font-bold text-xs">SolidWorks Expert</span>
+                        </div>
+                        <div class="absolute -right-6 bottom-1/4 bg-black text-white shadow-lg p-3 flex items-center gap-3 animate-bounce duration-[4000ms] z-30">
+                            <i data-lucide="cpu" class="w-5 h-5 text-green-400"></i><span class="font-bold text-xs font-mono">AI Driven</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-neutral-50 border-y border-neutral-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-black tracking-tight mb-2">Perfil Profesional</h2>
+                <div class="w-12 h-1 bg-indigo-600"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div>
+                    <p class="text-lg text-neutral-700 leading-relaxed font-light mb-6">
+                        Mi trayectoria no es lineal, es <strong class="font-medium text-black">convergente</strong>. Comencé en el taller, entendiendo cómo se comporta el metal y el polímero. Evolucioné hacia la ingeniería de diseño para controlar la forma y la función.
+                    </p>
+                    <p class="text-lg text-neutral-700 leading-relaxed font-light">
+                        Hoy, integro la <strong class="font-medium text-black">Inteligencia Artificial</strong> en este flujo. No para sustituir la creatividad humana, sino para amplificarla, permitiendo iteraciones más rápidas y exploraciones formales que antes eran imposibles en plazos industriales.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 border border-neutral-200 shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="font-mono text-sm font-bold text-neutral-400 uppercase tracking-widest mb-2">Core</h3>
+                        <p class="text-xl font-bold text-black flex items-center gap-2">
+                            <i data-lucide="box" class="w-5 h-5 text-indigo-600"></i> Diseño & Desarrollo de Producto
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 border border-neutral-200 shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="font-mono text-sm font-bold text-neutral-400 uppercase tracking-widest mb-2">Innovation</h3>
+                        <p class="text-xl font-bold text-black flex items-center gap-2">
+                            <i data-lucide="brain-circuit" class="w-5 h-5 text-indigo-600"></i> IA Generativa Aplicada
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 border border-neutral-200 shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="font-mono text-sm font-bold text-neutral-400 uppercase tracking-widest mb-2">Tech</h3>
+                        <p class="text-xl font-bold text-black flex items-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5 text-indigo-600"></i> Fabricación Aditiva & CNC
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-3xl font-bold text-black tracking-tight mb-2">Experiencia</h2>
+                    <p class="text-neutral-500 font-mono text-sm uppercase tracking-wide">Cronología Profesional</p>
+                </div>
+                <i data-lucide="briefcase" class="w-16 h-16 text-neutral-200 hidden md:block"></i>
+            </div>
+
+            <div class="relative border-l border-neutral-200 ml-3 md:ml-6 space-y-16">
+                <!-- Job 1 -->
+                <div class="relative pl-8 md:pl-16">
+                    <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 bg-black ring-4 ring-white"></div>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="md:col-span-1">
+                            <span class="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-sm uppercase">2019 - Actualidad</span>
+                            <h4 class="text-lg font-bold text-black mt-2">Dorantes Harness</h4>
+                        </div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold text-black mb-3">Diseñador de Producto - Marroquinería de Lujo</h3>
+                            <p class="text-neutral-600 leading-relaxed mb-4">
+                                Liderazgo en el ciclo completo de producto de alta gama. Fusión de diseño paramétrico (SolidWorks) con técnicas artesanales tradicionales. Optimización de patrones para corte y ensamblaje.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-neutral-100 text-neutral-600 border border-neutral-200 text-xs font-mono font-medium">Diseño de Lujo</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-neutral-600 border border-neutral-200 text-xs font-mono font-medium">SolidWorks</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-neutral-600 border border-neutral-200 text-xs font-mono font-medium">Artesanía 4.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Job 2 -->
+                <div class="relative pl-8 md:pl-16">
+                    <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 bg-black ring-4 ring-white"></div>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="md:col-span-1">
+                            <span class="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-sm uppercase">2019</span>
+                            <h4 class="text-lg font-bold text-black mt-2">IBERCOOL</h4>
+                        </div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold text-black mb-3">Técnico en Diseño & Fabricación</h3>
+                            <p class="text-neutral-600 leading-relaxed mb-4">
+                                Ingeniería de detalle para sistemas de refrigeración. Modelado 3D de componentes mecánicos y operación de maquinaria CNC y Láser CO2. Control dimensional y de calidad.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-neutral-100 text-neutral-600 border border-neutral-200 text-xs font-mono font-medium">Fabricación Mecánica</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-neutral-600 border border-neutral-200 text-xs font-mono font-medium">CNC</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-neutral-600 border border-neutral-200 text-xs font-mono font-medium">Prototipado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Job 3 -->
+                <div class="relative pl-8 md:pl-16">
+                    <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 bg-black ring-4 ring-white"></div>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="md:col-span-1">
+                            <span class="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-sm uppercase">Hostelería</span>
+                            <h4 class="text-lg font-bold text-black mt-2">Restaurante La Manuela</h4>
+                        </div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold text-black mb-3">Gestión & Resolución de Problemas</h3>
+                            <p class="text-neutral-600 leading-relaxed mb-4">
+                                Desarrollo de competencias transversales: gestión de crisis en tiempo real, comunicación asertiva y coordinación de equipos bajo alta presión.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-neutral-100 text-neutral-600 border border-neutral-200 text-xs font-mono font-medium">Soft Skills</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-neutral-600 border border-neutral-200 text-xs font-mono font-medium">Gestión de Estrés</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section (Generated by JS) -->
+    <section id="portfolio" class="py-24 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Proyectos Selectos</h2>
+                <div class="hidden md:block w-32 h-px bg-neutral-700"></div>
+            </div>
+            <!-- El contenido se genera dinámicamente con JavaScript -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-neutral-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 lg:gap-24">
+                <!-- Hard Skills -->
+                <div>
+                    <h2 class="text-2xl font-bold text-black mb-8 flex items-center gap-2">
+                        <i data-lucide="box" class="w-6 h-6"></i> Stack de Ingeniería
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="group">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-bold text-neutral-700 uppercase tracking-wide group-hover:text-black transition-colors">SolidWorks / CAD Avanzado</span>
+                                <span class="text-xs font-mono text-neutral-400">95%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 h-1 overflow-hidden"><div class="bg-black h-full" style="width: 95%"></div></div>
+                        </div>
+                        
+                        <div class="group">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-bold text-neutral-700 uppercase tracking-wide group-hover:text-black transition-colors">Desarrollo Técnico de Producto</span>
+                                <span class="text-xs font-mono text-neutral-400">92%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 h-1 overflow-hidden"><div class="bg-black h-full" style="width: 92%"></div></div>
+                        </div>
+
+                        <div class="group">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-bold text-neutral-700 uppercase tracking-wide group-hover:text-black transition-colors">Impresión 3D / Prototipado</span>
+                                <span class="text-xs font-mono text-neutral-400">90%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 h-1 overflow-hidden"><div class="bg-black h-full" style="width: 90%"></div></div>
+                        </div>
+
+                        <div class="group">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-bold text-neutral-700 uppercase tracking-wide group-hover:text-black transition-colors">Fabricación Mecánica (CNC/Láser)</span>
+                                <span class="text-xs font-mono text-neutral-400">88%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 h-1 overflow-hidden"><div class="bg-black h-full" style="width: 88%"></div></div>
+                        </div>
+
+                        <div class="group">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-bold text-neutral-700 uppercase tracking-wide group-hover:text-black transition-colors">AutoCAD / Dibujo Técnico</span>
+                                <span class="text-xs font-mono text-neutral-400">85%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 h-1 overflow-hidden"><div class="bg-black h-full" style="width: 85%"></div></div>
+                        </div>
+
+                        <div class="group">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-bold text-neutral-700 uppercase tracking-wide group-hover:text-black transition-colors">Blender / Modelado Orgánico</span>
+                                <span class="text-xs font-mono text-neutral-400">80%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 h-1 overflow-hidden"><div class="bg-black h-full" style="width: 80%"></div></div>
+                        </div>
+
+                        <div class="group">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-bold text-neutral-700 uppercase tracking-wide group-hover:text-black transition-colors">Adobe Creative Suite</span>
+                                <span class="text-xs font-mono text-neutral-400">75%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 h-1 overflow-hidden"><div class="bg-black h-full" style="width: 75%"></div></div>
+                        </div>
+
+                        <div class="group">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-bold text-neutral-700 uppercase tracking-wide group-hover:text-black transition-colors">Catia V5 / Modelado Paramétrico</span>
+                                <span class="text-xs font-mono text-neutral-400">70%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 h-1 overflow-hidden"><div class="bg-black h-full" style="width: 70%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- AI Skills -->
+                <div>
+                    <h2 class="text-2xl font-bold text-black mb-8 flex items-center gap-2">
+                        <i data-lucide="brain-circuit" class="w-6 h-6 text-indigo-600"></i> Stack de IA
+                    </h2>
+                    <div class="grid gap-4">
+                        <div class="flex items-center gap-4 p-4 bg-white border border-neutral-200 hover:border-indigo-600 transition-colors shadow-sm">
+                            <div class="text-indigo-600 bg-indigo-50 p-2 rounded-sm"><i data-lucide="brain-circuit" class="w-5 h-5"></i></div>
+                            <span class="font-bold text-sm text-neutral-800">MidJourney / Nano Banana</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white border border-neutral-200 hover:border-indigo-600 transition-colors shadow-sm">
+                            <div class="text-indigo-600 bg-indigo-50 p-2 rounded-sm"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                            <span class="font-bold text-sm text-neutral-800">Stable Diffusion / ComfyUI</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white border border-neutral-200 hover:border-indigo-600 transition-colors shadow-sm">
+                            <div class="text-indigo-600 bg-indigo-50 p-2 rounded-sm"><i data-lucide="terminal" class="w-5 h-5"></i></div>
+                            <span class="font-bold text-sm text-neutral-800">Prompt Engineering Avanzado</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white border border-neutral-200 hover:border-indigo-600 transition-colors shadow-sm">
+                            <div class="text-indigo-600 bg-indigo-50 p-2 rounded-sm"><i data-lucide="layers" class="w-5 h-5"></i></div>
+                            <span class="font-bold text-sm text-neutral-800">Automatización de Flujos</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 p-6 bg-neutral-900 text-white">
+                        <h3 class="font-mono text-sm font-bold text-neutral-400 uppercase tracking-widest mb-4">Competencias Adicionales</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-neutral-800 text-xs font-mono">Inglés B2</span>
+                            <span class="px-3 py-1 bg-neutral-800 text-xs font-mono">Pensamiento Analítico</span>
+                            <span class="px-3 py-1 bg-neutral-800 text-xs font-mono">Gestión de Proyectos</span>
+                            <span class="px-3 py-1 bg-neutral-800 text-xs font-mono">Adaptabilidad</span>
+                            <span class="px-3 py-1 bg-neutral-800 text-xs font-mono">Trabajo en Equipo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="py-24 bg-white border-t border-neutral-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+           <h2 class="text-3xl font-bold text-black tracking-tight mb-12 text-center">Formación Académica</h2>
+           <div class="space-y-8">
+             <div class="flex flex-col sm:flex-row gap-6 p-6 border border-neutral-100 hover:border-black transition-colors bg-neutral-50/50">
+                 <div class="sm:w-32 flex-shrink-0">
+                   <span class="font-mono text-sm font-bold text-white bg-black px-3 py-1 inline-block">2025</span>
+                 </div>
+                 <div>
+                   <h3 class="text-lg font-bold text-black">Máster en Inteligencia Artificial para Industrias Creativas</h3>
+                   <p class="text-indigo-600 font-medium text-sm mb-2">Formación Especializada</p>
+                   <p class="text-neutral-600 text-sm">Especialización en la aplicación de modelos generativos para optimizar flujos de trabajo de diseño industrial e ideación.</p>
+                 </div>
+             </div>
+             <!-- Certificación 1 -->
+             <div class="flex flex-col sm:flex-row gap-6 p-6 border border-neutral-100 hover:border-black transition-colors bg-neutral-50/50">
+                 <div class="sm:w-32 flex-shrink-0">
+                   <span class="font-mono text-sm font-bold text-white bg-black px-3 py-1 inline-block">Nov. 2025</span>
+                 </div>
+                 <div>
+                   <h3 class="text-lg font-bold text-black">Inteligencia Artificial IA Heroes Live</h3>
+                   <p class="text-indigo-600 font-medium text-sm mb-2">Learning Heroes</p>
+                   <p class="text-neutral-600 text-sm">Certificación especializada en IA.</p> 
+                 </div>
+             </div>
+             <!-- Edu 2 -->
+             <div class="flex flex-col sm:flex-row gap-6 p-6 border border-neutral-100 hover:border-black transition-colors bg-neutral-50/50">
+                 <div class="sm:w-32 flex-shrink-0">
+                   <span class="font-mono text-sm font-bold text-white bg-black px-3 py-1 inline-block">2025</span>
+                 </div>
+                 <div>
+                   <h3 class="text-lg font-bold text-black">Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto</h3>
+                   <p class="text-indigo-600 font-medium text-sm mb-2">Universidad de Cádiz (ESI)</p>
+                   <p class="text-neutral-600 text-sm">Formación técnica integral: Resistencia de materiales, ergonomía, procesos de fabricación y gestión de proyectos.</p>
+                 </div>
+             </div>
+             <!-- Certificación 2 -->
+             <div class="flex flex-col sm:flex-row gap-6 p-6 border border-neutral-100 hover:border-black transition-colors bg-neutral-50/50">
+                 <div class="sm:w-32 flex-shrink-0">
+                   <span class="font-mono text-sm font-bold text-white bg-black px-3 py-1 inline-block">May. 2024</span>
+                 </div>
+                 <div>
+                   <h3 class="text-lg font-bold text-black">Jornada Técnica “Inteligencia Artificial, Ecodiseño e impresión 3D”</h3>
+                   <p class="text-indigo-600 font-medium text-sm mb-2">Universidad de Cádiz</p>
+                   <p class="text-neutral-600 text-sm">Formación complementaria en sostenibilidad y tecnología.</p>
+                 </div>
+             </div>
+           </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-neutral-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Empecemos a Innovar.</h2>
+                    <p class="text-neutral-400 text-lg mb-12 font-light">Estoy disponible para roles que requieran una visión técnica sólida y una mente abierta a las nuevas tecnologías.</p>
+                    <div class="space-y-6">
+                        <a href="mailto:nono.gd99@gmail.com" class="flex items-center gap-4 text-white hover:text-indigo-400 transition-colors group">
+                            <i data-lucide="mail" class="w-6 h-6 text-neutral-500 group-hover:text-indigo-400 transition-colors"></i><span class="text-xl font-medium">nono.gd99@gmail.com</span>
+                        </a>
+                        <div class="flex items-center gap-4 text-white">
+                            <i data-lucide="phone" class="w-6 h-6 text-neutral-500"></i><span class="text-xl font-medium">640 54 96 73</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-neutral-800 p-8 border border-neutral-700">
+                   <form class="space-y-6" onsubmit="event.preventDefault(); alert('Mensaje enviado (simulación)');">
+                     <div class="grid md:grid-cols-2 gap-6">
+                       <div>
+                         <label class="block text-xs font-mono uppercase tracking-widest text-neutral-400 mb-2">Nombre</label>
+                         <input type="text" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white focus:border-indigo-500 outline-none transition-colors" />
+                       </div>
+                       <div>
+                         <label class="block text-xs font-mono uppercase tracking-widest text-neutral-400 mb-2">Email</label>
+                         <input type="email" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white focus:border-indigo-500 outline-none transition-colors" />
+                       </div>
+                     </div>
+                     <div>
+                        <label class="block text-xs font-mono uppercase tracking-widest text-neutral-400 mb-2">Mensaje</label>
+                        <textarea rows="4" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white focus:border-indigo-500 outline-none transition-colors"></textarea>
+                     </div>
+                     <button type="submit" class="w-full bg-indigo-600 text-white py-4 font-bold uppercase tracking-widest hover:bg-indigo-700 transition-colors text-sm">Enviar Mensaje</button>
+                   </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-neutral-500 py-12 border-t border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-white flex items-center justify-center text-black rounded-sm"><span class="font-mono font-bold text-xs">AG</span></div>
+                <span class="font-mono text-sm tracking-widest uppercase">Antonio Guerrero © 2026</span>
+            </div>
+            <p class="text-xs font-mono">Diseñado con HTML & Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <!-- MODAL (PANEL DETALLES DEL PROYECTO) -->
+    <div id="project-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <!-- Backdrop (Fondo Oscuro) -->
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm" onclick="closeModal()"></div>
+        
+        <!-- Contenido del Panel -->
+        <div class="relative bg-white w-full max-w-5xl h-[90vh] rounded-xl overflow-hidden flex flex-col shadow-2xl animate-fadeIn">
+            <!-- Header Modal -->
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-white z-10">
+                <div>
+                    <span id="modal-category" class="text-indigo-600 font-mono text-xs uppercase tracking-widest">CATEGORÍA</span>
+                    <h3 id="modal-title" class="text-2xl md:text-3xl font-bold text-black mt-1">Título del Proyecto</h3>
+                </div>
+                <button onclick="closeModal()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-6 h-6 text-black"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="overflow-y-auto p-6 md:p-10 space-y-12">
+                
+                <!-- 1. Descripción Principal -->
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2">
+                        <h4 class="font-bold text-lg mb-3">Sobre el Proyecto</h4>
+                        <p id="modal-description" class="text-gray-600 leading-relaxed text-lg">
+                            Descripción detallada...
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg h-fit">
+                        <h4 class="font-bold text-sm mb-3 uppercase tracking-widest text-gray-400">Herramientas</h4>
+                        <div id="modal-tags" class="flex flex-wrap gap-2">
+                            <!-- Tags inyectados por JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Documentación Técnica (PDFs) - NUEVA SECCIÓN -->
+                <div id="modal-pdf-section" class="hidden">
+                    <h4 class="font-bold text-xl mb-4 flex items-center gap-2 border-t border-gray-100 pt-8">
+                        <i data-lucide="file-text" class="w-5 h-5 text-indigo-600"></i> Documentación Técnica
+                    </h4>
+                    <div id="modal-pdfs" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Botones de PDF inyectados por JS -->
+                    </div>
+                </div>
+
+                <!-- 3. Galería de Imágenes -->
+                <div>
+                    <h4 class="font-bold text-xl mb-6 flex items-center gap-2 border-t border-gray-100 pt-8">
+                        <i data-lucide="image" class="w-5 h-5 text-indigo-600"></i> Galería del Proyecto
+                    </h4>
+                    <div id="modal-gallery" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Las imágenes se cargarán aquí automáticamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX (ZOOM IMAGEN) -->
+    <div id="lightbox" class="fixed inset-0 z-[70] hidden bg-black/95 flex items-center justify-center p-4" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" class="max-w-full max-h-full object-contain shadow-2xl" />
+        <button class="absolute top-4 right-4 text-white hover:text-gray-300">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- DATA & LOGIC -->
+    <script>
+        // ==========================================
+        //  TUS PROYECTOS (EDITA AQUÍ)
+        // ==========================================
+        const proyectos = [
+            {
+                id: "create",
+                titulo: "CREATE: Ambientador Minimalista",
+                categoria: "Diseño de Producto / Home",
+                descripcionCorta: "Diseño de difusor inteligente minimalista alineado con el ecosistema CREATE.",
+                descripcionLarga: "Este proyecto consistió en la conceptualización y diseño integral de un difusor de aromas inteligente. El objetivo era crear un objeto que no solo cumpliera una función, sino que se integrara como una pieza decorativa de deseo. Fusionamos una estética 'retro-moderna' característica de la marca CREATE con una interfaz de usuario intuitiva y acabados premium.",
+                tags: ["Diseño Industrial", "Branding", "SolidWorks", "Render"],
+                imagenPrincipal: "create.png", 
+                // Añade aquí todas las fotos extras del proyecto
+                galeria: ["create.png", "create1.png", "create3.png", "create4.png"],
+                // Añade aquí tus PDFs
+                planos: [
+                    // { nombre: "Planos Técnicos.pdf", archivo: "create_planos.pdf" }
+                ]
+            },
+            {
+                id: "horizon",
+                titulo: "HORIZON: Fútbol Eco-Consciente",
+                categoria: "Diseño Deportivo",
+                descripcionCorta: "Botas de fútbol de alta durabilidad y diseño sostenible.",
+                descripcionLarga: "Horizon nace para desafiar la obsolescencia programada en el equipamiento deportivo. Diseñamos unas botas de fútbol modulares utilizando materiales reciclados y biopolímeros de alto rendimiento. El resultado es un producto que extiende su vida útil y reduce drásticamente la huella de carbono sin sacrificar el rendimiento en el campo.",
+                tags: ["Diseño de Calzado", "Eco-Diseño", "Sostenibilidad"],
+                imagenPrincipal: "horizon.png",
+                galeria: ["horizon1.png","horizon2.png", "horizon3.png", "horizon4.png", "horizon5.png", "horizon6.png", "horizon7.png", "horizon8.png", "horizon9.jpeg", "horizon10.png"],
+                planos: []
+            },
+            {
+                id: "clamin",
+                titulo: "Clamín: Cojín Antiestrés",
+                categoria: "Salud & Bienestar",
+                descripcionCorta: "Dispositivo terapéutico para la reducción de ansiedad.",
+                descripcionLarga: "Clamín es una respuesta de diseño a la creciente crisis de ansiedad. Integra tres principios terapéuticos: presión profunda (deep pressure therapy), guía lumínica para la respiración rítmica y simulación háptica de latidos cardíacos. Su forma orgánica invita al abrazo, proporcionando confort inmediato.",
+                tags: ["Ergonomía", "Salud", "Prototipado"],
+                imagenPrincipal: "calmin.png",
+                galeria: ["calmin1.png", "calmin2.png", "calmin3.png"],
+                planos: []
+            },
+            {
+                id: "braun",
+                titulo: "Rediseño Braun",
+                categoria: "Consumer Electronics",
+                descripcionCorta: "Reinterpretación funcionalista de un quitapelusas bajo el ADN Braun.",
+                descripcionLarga: "Un ejercicio de diseño riguroso siguiendo los 10 principios de Dieter Rams. Se rediseñó la carcasa interna para insonorizar el motor y se optimizó la ergonomía del mango para un uso prolongado sin fatiga. La estética es puramente funcional, eliminando todo lo superfluo.",
+                tags: ["Braun DNA", "Minimalismo", "Ingeniería"],
+                imagenPrincipal: "braun.png",
+                galeria: ["braun1.png","braun2.png", "braun3.png", "braun4.png", "braun5.png", "braun6.png", "braun7.png", "braun8.png", "braun9.png", "braun10.png", "braun11.png", "braun12.png", "braun13.png"],
+                planos: []
+            },
+            {
+                id: "efenova",
+                titulo: "EFENOVA",
+                categoria: "Diseño Sostenible",
+                descripcionCorta: "Cuidado capilar sostenible con producción artesanal.",
+                descripcionLarga: "Desarrollo de una línea de productos para cabello rizado que combina fórmulas naturales con un packaging reutilizable y biodegradable. El diseño pone en valor la artesanía y la producción local.",
+                tags: ["Sostenibilidad", "Materiales Naturales"],
+                imagenPrincipal: "efenova.png",
+                galeria: ["efenova1.png", "efenova2.png", "efenova3.png"],
+                planos: []
+            },
+            {
+                id: "suagongo",
+                titulo: "SUAGONGO Jewelry",
+                categoria: "Moda / Impresión 3D",
+                descripcionCorta: "Joyería paramétrica inspirada en morfologías marinas.",
+                descripcionLarga: "Colección cápsula de joyería impresa en 3D. Utilizamos algoritmos generativos para imitar las estructuras de crecimiento de corales y organismos marinos, creando piezas imposibles de fabricar con métodos tradicionales.",
+                tags: ["Impresión 3D", "Diseño Paramétrico", "Moda"],
+                imagenPrincipal: "suagongo.png",
+                galeria: ["suagongo1.png", "suagongo2.png", "suagongo3.png", "suagongo4.png", "suagongo5.png", "suagongo6.png","suagongo7.png", "suagongo8.png", "suagongo9.png", "suagongo10.png"],
+                planos: []
+            },
+            {
+                id: "dorantes",
+                titulo: "Dorantes Harness",
+                categoria: "Marroquinería de Lujo",
+                descripcionCorta: "Colección exclusiva de bolsos y accesorios de cuero.",
+                descripcionLarga: "Diseño técnico y artístico para una firma de lujo. Cada pieza equilibra la tradición artesanal del cuero de Ubrique con una funcionalidad contemporánea. Se desarrollaron patrones precisos en CAD para optimizar el corte de la piel.",
+                tags: ["Lujo", "Cuero", "Artesanía"],
+                imagenPrincipal: "dorantes.png",
+                galeria: ["dorantes1.jpg", "dorantes2.jpg", "dorantes3.jpg", "dorantes4.jpg", "dorantes5.jpg", "dorantes6.jpg", "dorantes7.jpg", "dorantes8.png", "dorantes9.png", "dorantes10.jpeg", "dorantes11.jpg", "dorantes12.png"],
+                planos: []
+            }
+        ];
+
+        // ==========================================
+        //  LÓGICA DEL SISTEMA
+        // ==========================================
+        
+        // 1. Renderizar Grid de Proyectos
+        const gridContainer = document.getElementById('portfolio-grid');
+        
+        proyectos.forEach(proyecto => {
+            const cardHTML = `
+                <div onclick="openModal('${proyecto.id}')" class="group cursor-pointer bg-neutral-900 border border-neutral-800 hover:border-neutral-600 transition-all duration-300">
+                    <div class="aspect-video w-full relative overflow-hidden bg-neutral-800">
+                        ${proyecto.imagenPrincipal ? 
+                            `<img src="${proyecto.imagenPrincipal}" alt="${proyecto.titulo}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">` : ''}
+                        
+                        <!-- Fallback si no hay imagen -->
+                        <div class="${proyecto.imagenPrincipal ? 'hidden' : 'flex'} absolute inset-0 items-center justify-center opacity-30">
+                             <i data-lucide="image" class="w-16 h-16 text-white"></i>
+                        </div>
+
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+                            <span class="border border-white/30 px-6 py-3 text-sm font-mono uppercase tracking-widest hover:bg-white hover:text-black transition-colors">Ver Detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-indigo-400 font-mono text-xs uppercase tracking-widest truncate">${proyecto.categoria}</span>
+                            <div class="h-px flex-1 bg-neutral-700"></div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 group-hover:text-indigo-400 transition-colors">${proyecto.titulo}</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-4 line-clamp-3">
+                            ${proyecto.descripcionCorta}
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            ${proyecto.tags.slice(0, 2).map(tag => 
+                                `<span class="text-[10px] text-neutral-500 border border-neutral-700 px-2 py-1 font-mono uppercase">${tag}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            gridContainer.innerHTML += cardHTML;
+        });
+
+        // 2. Lógica del Modal
+        const modal = document.getElementById('project-modal');
+        
+        function openModal(id) {
+            const p = proyectos.find(proj => proj.id === id);
+            if (!p) return;
+
+            // Rellenar datos
+            document.getElementById('modal-category').innerText = p.categoria;
+            document.getElementById('modal-title').innerText = p.titulo;
+            document.getElementById('modal-description').innerText = p.descripcionLarga;
+            
+            // Tags
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = p.tags.map(tag => 
+                `<span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-bold uppercase">${tag}</span>`
+            ).join('');
+
+            // Galería
+            const galleryContainer = document.getElementById('modal-gallery');
+            if (p.galeria && p.galeria.length > 0) {
+                galleryContainer.innerHTML = p.galeria.map(img => 
+                    `<div class="aspect-video bg-gray-100 rounded-lg overflow-hidden border border-gray-200 cursor-zoom-in" onclick="openLightbox('${img}')">
+                        <img src="${img}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Detalle ${p.titulo}" onerror="this.style.display='none'">
+                    </div>`
+                ).join('');
+            } else {
+                galleryContainer.innerHTML = '<p class="text-gray-400 italic col-span-2 text-center py-8">Imágenes adicionales disponibles bajo solicitud.</p>';
+            }
+
+            // PDF / Planos Section
+            const pdfSection = document.getElementById('modal-pdf-section');
+            const pdfContainer = document.getElementById('modal-pdfs');
+            
+            if (p.planos && p.planos.length > 0) {
+                pdfSection.classList.remove('hidden');
+                pdfContainer.innerHTML = p.planos.map(pdf => 
+                    `<a href="${pdf.archivo}" download class="flex items-center justify-between p-4 bg-gray-50 border border-gray-200 rounded-lg hover:border-indigo-500 hover:bg-indigo-50 transition-all group">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2 bg-white rounded-md border border-gray-100"><i data-lucide="file-text" class="w-5 h-5 text-red-500"></i></div>
+                            <span class="font-bold text-sm text-gray-700 group-hover:text-indigo-700">${pdf.nombre}</span>
+                        </div>
+                        <i data-lucide="download" class="w-4 h-4 text-gray-400 group-hover:text-indigo-600"></i>
+                    </a>`
+                ).join('');
+            } else {
+                pdfSection.classList.add('hidden');
+            }
+
+            // Mostrar
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Bloquear scroll body
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Restaurar scroll
+        }
+
+        // 3. Lógica del Lightbox (Zoom)
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        // Cerrar con tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeLightbox();
+            }
+        });
+
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if(!mobileMenu.classList.contains('hidden')) {
+                menuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+            } else {
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+            }
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
